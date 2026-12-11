@@ -10,6 +10,6 @@ public class Usuario extends Pessoa{
 
     @Override
     public String getDados() {
-        return super.getDados();
+        return super.getDados() + "Limite de Emprestimo  - " + limiteEmprestimos;
     }
 }
