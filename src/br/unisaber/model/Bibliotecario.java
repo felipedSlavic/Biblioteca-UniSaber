@@ -14,4 +14,16 @@ public class Bibliotecario extends Pessoa{
     public String getDados() {
         return super.getDados() +  " |";
     }
+
+    public String getMatricula() {
+        return matricula;
+    }
+
+    public String getTurno() {
+        return turno;
+    }
+
+    public void setTurno(String turno) {
+        this.turno = turno;
+    }
 }

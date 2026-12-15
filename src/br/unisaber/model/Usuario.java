@@ -12,4 +12,8 @@ public class Usuario extends Pessoa{
     public String getDados() {
         return super.getDados() + "Limite de Emprestimo  - " + limiteEmprestimos;
     }
+
+    public int getLimiteEmprestimos() {
+        return limiteEmprestimos;
+    }
 }

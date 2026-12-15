@@ -7,12 +7,12 @@ public abstract class Item {
     private int anoPublicacao;
     private boolean disponivel;
 
-    public Item(int codigo, String titulo, int anoPublicacao, boolean disponivel) {
+    public Item(String titulo, int anoPublicacao) {
         total++;
         this.codigo = total;
         this.titulo = titulo;
         this.anoPublicacao = anoPublicacao;
-        this.disponivel = disponivel;
+        this.disponivel = true;
     }
 
     public void setDisponivel(boolean disponivel) {
@@ -35,7 +35,7 @@ public abstract class Item {
         return disponivel;
     }
 
-    public abstract double calcularPrazoDevolucao();
+    public abstract int calcularPrazoDevolucao();
 
     public String getDados(){
         return "Titulo - " + titulo;

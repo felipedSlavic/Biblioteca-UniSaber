@@ -4,8 +4,8 @@ public class Livro extends Item {
     private String autor;
     private int numeroPag;
 
-    public Livro(int codigo, String titulo, int anoPublicacao, boolean disponivel, String autor, int numeroPag) {
-        super(codigo, titulo, anoPublicacao, disponivel);
+    public Livro(String titulo, int anoPublicacao,String autor, int numeroPag) {
+        super(titulo, anoPublicacao);
         this.autor = autor;
         this.numeroPag = numeroPag;
     }
@@ -19,7 +19,7 @@ public class Livro extends Item {
     }
 
     @Override
-    public double calcularPrazoDevolucao() {
+    public int calcularPrazoDevolucao() {
         return 0;
     }
 

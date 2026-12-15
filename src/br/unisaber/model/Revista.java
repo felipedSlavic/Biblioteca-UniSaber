@@ -4,8 +4,8 @@ public class Revista extends Item{
     private String editora;
     private int volume;
 
-    public Revista(int codigo, String titulo, int anoPublicacao, boolean disponivel, String editora, int volume) {
-        super(codigo, titulo, anoPublicacao, disponivel);
+    public Revista(String titulo, int anoPublicacao,String editora, int volume) {
+        super(titulo, anoPublicacao);
         this.editora = editora;
         this.volume = volume;
     }
@@ -20,7 +20,7 @@ public class Revista extends Item{
     }
 
     @Override
-    public double calcularPrazoDevolucao() {
+    public int calcularPrazoDevolucao() {
         return 0;
     }
 
