@@ -3,8 +3,8 @@ package br.unisaber.model;
 public class Usuario extends Pessoa{
     private  int limiteEmprestimos;
 
-    public Usuario(int id, String nome, long cpf, String email, String dataNasc, int limiteEmprestimos){
-        super(id, nome, cpf, email, dataNasc);
+    public Usuario(String nome, long cpf, String email, String dataNasc, int limiteEmprestimos){
+        super( nome, cpf, email, dataNasc);
         this.limiteEmprestimos = limiteEmprestimos;
     }
 

@@ -1,5 +1,7 @@
 package br.unisaber.model;
 
+import java.util.Random;
+
 public abstract class Pessoa {
     private int id;
     private String nome;
@@ -7,12 +9,17 @@ public abstract class Pessoa {
     private String email;
     private String dataNasc;
 
-    public Pessoa(int id, String nome, long cpf, String email, String dataNasc) {
-        this.id = id;
+    public Pessoa(String nome, long cpf, String email, String dataNasc) {
+        this.id = gerarId();
         this.nome = nome;
         this.cpf = cpf;
         this.email = email;
         this.dataNasc = dataNasc;
+    }
+
+    public int gerarId(){
+        Random r = new Random();
+        return r.nextInt(1,9999);
     }
 
     public int getId() {
