@@ -51,16 +51,16 @@ public class Main {
         System.out.println("## Cadastro De Usuário");
         System.out.println();
         System.out.print("Digite o CPF do Usuário (Apenas numeros) --> ");
-        cpf = sc.nextInt();
+        cpf = sc.nextLong();
 
-        Usuario usuario = PesquisarUsuario(cpf);
+        Usuario usuario = pesquisarUsuario(cpf);
 
         if (usuario != null){
             System.out.println("CPF já cadastrado - Tente outro CPF");
         } else {
             System.out.println();
             System.out.print("Nome --> ");
-            nome = sc.next();
+            nome = sc.nextLine();
             System.out.print("Email --> ");
             email = sc.next();
             System.out.print("Data de Nascimento - Escreva nesse formarto (dd/mm/aa) --> ");
@@ -68,16 +68,20 @@ public class Main {
             System.out.println("Limite de Empréstimos do Usuário --> ");
             limiteEmprestimos = sc.nextInt();
 
-           usuario = new Usuario(nome,cpf,email,dataNasc,limiteEmprestimos);
-           usuarios[indexUsuario] = usuario;
-           indexUsuario++;
+
+            if (indexUsuario  < usuarios.length){
+                usuario = new Usuario(nome,cpf,email,dataNasc,limiteEmprestimos);
+                usuarios[indexUsuario] = usuario;
+                indexUsuario++;
+            }
+
         }
 
 
 
     }
 
-    private static Usuario PesquisarUsuario(long cpf) {
+    private static Usuario pesquisarUsuario(long cpf) {
         for (int i = 0; i < indexUsuario; i++){
             if (usuarios[i].getCpf() == cpf){
                 return usuarios[i];
