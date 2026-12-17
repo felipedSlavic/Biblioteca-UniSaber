@@ -34,12 +34,64 @@ public class Main {
             opcao = sc.nextInt();
 
             switch (opcao){
-                case 1-> cadastrarUsuario();
+                case 1 -> cadastrarUsuario();
+                case 2 -> cadastrarItem();
+
 
             }
 
         } while (opcao != 7);
 
+    }
+
+    private static void cadastrarItem() {
+        String titulo = "", tipo;
+        int anoPublicacao;
+
+        System.out.println();
+        System.out.println("## Cadastro De Item");
+        System.out.println();
+        System.out.print("Digite o Tipo do Item (Livro/Revista/DVD) -->  ");
+        tipo = sc.next();
+
+        System.out.print("Digite o Título do Item -->  ");
+        titulo = sc.nextLine();
+
+        Item item = pesquisarItem(titulo);
+
+        if (item != null){
+            System.out.println("Esse item ja está cadastrado !!");
+        }else {
+
+            System.out.print("Ano de Publicação -->");
+            anoPublicacao = sc.nextInt();
+
+            switch (tipo.toLowerCase()){
+                case "livro" :
+                    System.out.print("Autor -->");
+                    String autor = sc.nextLine();
+                    System.out.print("Número de Páginas -->");
+                   int numPag = sc.nextInt();
+
+                   if (indexItem < itens.length){
+                       item = new Livro(titulo,anoPublicacao,tipo,autor,numPag);
+                       itens[indexItem] = item;
+                       indexItem++;
+                   }
+                   break;
+
+            }
+        }
+    }
+
+    private static Item pesquisarItem(String titulo) {
+        for (int i = 0; i < indexUsuario; i++) {
+            if (itens[i].getTitulo().trim().equalsIgnoreCase(titulo)){
+                return itens[i];
+            }
+        }
+
+        return null; // exceção
     }
 
     private static void cadastrarUsuario() {
@@ -87,6 +139,6 @@ public class Main {
                 return usuarios[i];
             }
         }
-        return null;
+        return null; // lançar exceção
     }
 }

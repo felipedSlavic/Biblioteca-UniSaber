@@ -4,8 +4,8 @@ public class Livro extends Item {
     private String autor;
     private int numeroPag;
 
-    public Livro(String titulo, int anoPublicacao,String autor, int numeroPag) {
-        super(titulo, anoPublicacao);
+    public Livro(String titulo, int anoPublicacao,String tipo, String autor, int numeroPag) {
+        super(titulo, anoPublicacao, tipo);
         this.autor = autor;
         this.numeroPag = numeroPag;
     }

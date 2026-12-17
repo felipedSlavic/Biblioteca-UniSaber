@@ -6,13 +6,15 @@ public abstract class Item {
     private String titulo;
     private int anoPublicacao;
     private boolean disponivel;
+    private String tipo;
 
-    public Item(String titulo, int anoPublicacao) {
+    public Item(String titulo, int anoPublicacao, String tipo) {
         total++;
         this.codigo = total;
         this.titulo = titulo;
         this.anoPublicacao = anoPublicacao;
         this.disponivel = true;
+        this.tipo = tipo;
     }
 
     public void setDisponivel(boolean disponivel) {
@@ -35,9 +37,15 @@ public abstract class Item {
         return disponivel;
     }
 
+    public String getTipo() {
+        return tipo;
+    }
+
     public abstract int calcularPrazoDevolucao();
 
     public String getDados(){
         return "Titulo - " + titulo;
     }
+
+
 }
